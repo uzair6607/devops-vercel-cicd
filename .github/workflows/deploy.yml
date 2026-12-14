@@ -21,3 +21,21 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+      - name: Install Apache JMeter
+        run: sudo apt-get update && sudo apt-get install -y jmeter
+
+      - name: Run JMeter Load Test
+        run: |
+          jmeter -n -t load-test.jmx -l results.jtl
+          cat results.jtl
+          if grep -q ",false," results.jtl; then
+            echo "Load test failed!"
+            exit 1
+          fi
+
+      - name: Upload JMeter Results
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmeter-results
+          path: results.jtl
