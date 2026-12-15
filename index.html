@@ -1,12 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevOps CI/CD Pipeline - Updated</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Uzair Sundhu | DevOps & Software Portfolio</title>
+  <style>
+    /* =========================================================
+       EASY THEME CONTROLS (Change these colors for live demo!)
+       ========================================================= */
+    :root {
+      --bg-color: #0f172a;        /* Main page background */
+      --surface-color: #1e293b;   /* Cards & navbar background */
+      --primary-color: #38bdf8;   /* Main highlight / buttons / headings */
+      --accent-color: #22c55e;    /* Badge & status accent */
+      --text-main: #f8fafc;       /* Primary white text */
+      --text-muted: #94a3b8;      /* Secondary gray text */
+      --border-color: #334155;    /* Card borders */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 8% 3.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background-color: rgba(34, 197, 94, 0.15);
+      color: var(--accent-color);
+      border: 1px solid var(--accent-color);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary-color);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: #0f172a;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 8%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--primary-color);
+      padding-left: 0.85rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-tag {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.6rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      color: var(--primary-color);
+      margin-bottom: 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tech-stack {
+      font-size: 0.82rem;
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 8%;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello DevOps World - Version 2.0</h1>
-  <p>this is uzair and i am student of 8th smester</p>
+
+  <header>
+    <div class="logo">Uzair.dev</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="about">
+    <div class="status-badge">CI/CD Live • Deployed via GitHub Actions &amp; JMeter</div>
+    <h1>Hi, I'm <span>Muhammad Uzair Sundhu</span></h1>
+    <p>
+      Final-Semester Computer Science Student based in Lahore, Pakistan.
+      Passionate about DevOps automation, cloud deployments, NLP applications, and full-stack web engineering.
+    </p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="https://github.com/uzair6607" target="_blank" class="btn btn-outline">GitHub Profile</a>
+    </div>
+  </div>
+
+  <section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-tag">GitHub Actions (CI/CD)</div>
+      <div class="skill-tag">Apache JMeter 5.6.3</div>
+      <div class="skill-tag">Netlify Cloud Hosting</div>
+      <div class="skill-tag">Ubuntu Linux &amp; Bash</div>
+      <div class="skill-tag">Python &amp; NLP</div>
+      <div class="skill-tag">HTML5 &amp; CSS3</div>
+      <div class="skill-tag">Git &amp; Version Control</div>
+      <div class="skill-tag">Networking &amp; MikroTik</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="card">
+        <h3>DevOps CI/CD &amp; Load Testing Pipeline</h3>
+        <p>
+          Automated production deployment workflow to Netlify triggered on Git push, integrated with headless Apache JMeter performance testing.
+        </p>
+        <div class="tech-stack">GitHub Actions • Netlify • Apache JMeter</div>
+      </div>
+
+      <div class="card">
+        <h3>AI Gmail Email Responder</h3>
+        <p>
+          NLP-powered automated email reply generator hosted on Hugging Face Spaces with a custom Chrome extension bridge.
+        </p>
+        <div class="tech-stack">Python • Transformers • Hugging Face</div>
+      </div>
+
+      <div class="card">
+        <h3>KaamAura &amp; Web Platforms</h3>
+        <p>
+          Responsive business websites and service platforms built with modern web interfaces and automated form workflows.
+        </p>
+        <div class="tech-stack">HTML • CSS • Web Deployment</div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>Built by <strong>Muhammad Uzair Sundhu</strong> • GitHub: <a href="https://github.com/uzair6607" target="_blank">@uzair6607</a></p>
+  </footer>
+
 </body>
 </html>
